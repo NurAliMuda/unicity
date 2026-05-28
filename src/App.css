@@ -1,0 +1,264 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f1f1f1;
+}
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.todo-card {
+  width: 420px;
+  background: white;
+  padding: 30px;
+  border-radius: 25px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.todo-card h1 {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 32px;
+}
+
+.input-section {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.input-section input {
+  flex: 1;
+  padding: 14px;
+  border: none;
+  background: #f2f2f7;
+  border-radius: 12px;
+  outline: none;
+  font-size: 16px;
+}
+
+.input-section button {
+  padding: 14px 20px;
+  border: none;
+  border-radius: 12px;
+  background: black;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease; /* smooth change */
+}
+
+.input-section button:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+ul {
+  list-style: none;
+}
+
+.task-item {
+  background: #f9f9fb;
+  padding: 14px;
+  border-radius: 14px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.task-item:hover{
+    transform: translateY(-3px); /* gerakkan element */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.task-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+button{
+    transition: all 0.3s ease; /*animate all btn */
+}
+
+button:active{
+    transform: scale(0.95);
+}
+
+.task-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.task-buttons button {
+  border: none;
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.delete-btn {
+  background: red;
+  color: white;
+}
+
+.completed {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+
+.edit-input {
+  padding: 6px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+/* DARK MODE */
+.dark {
+  background: #111827;
+}
+
+.dark .todo-card {
+  background: #1f2937;
+  color: white;
+}
+
+.dark .input-section input {
+  background: #374151;
+  color: white;
+}
+
+.dark .task-item {
+  background: #374151;
+}
+
+.dark .edit-input {
+  background: #4b5563;
+  color: white;
+  border: none;
+}
+
+.dark-mode-btn {
+  width: 100%;
+  margin-bottom: 20px;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  background: #e5e7eb;
+  transition: 0.3s;
+}
+
+.dark-mode-btn:hover {
+  opacity: 0.8;
+}
+
+.dark .dark-mode-btn {
+  background: #111827;
+  color: white;
+  border: 1px solid #374151;
+}
+
+.filter-buttons{
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.filter-buttons button{
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* TOAST NOTIFICATION */
+.toast{
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: black;
+  color: white;
+  padding: 14px 20px;
+  border-radius: 12px;
+  animation: toastFade 0.3s ease;
+}
+
+.dark .toast{
+  background: white;
+  color: black;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 500px) {
+
+  .todo-card {
+    width: 95%;
+    padding: 20px;
+  }
+
+  .todo-card h1 {
+    font-size: 26px;
+  }
+
+  .input-section {
+    flex-direction: column;
+  }
+
+  .input-section button {
+    width: 100%;
+  }
+
+  .task-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .task-buttons {
+    width: 100%;
+  }
+
+  .task-buttons button {
+    flex: 1;
+  }
+}
+
+.todo-card{
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes toastFade{
+  from{
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to{
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
